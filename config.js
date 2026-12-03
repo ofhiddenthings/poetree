@@ -1,10 +1,11 @@
 /* ------------------------------------------------------------------
    SETTINGS: the only file you need to edit to connect your site.
+   https://docs.google.com/spreadsheets/d/e/2PACX-1vS44qZxrw_ab1hm1asveMD24Wd1mbZch3z3p8aBVBD11EtBmCZ0b_PolY7XCQ9zpgIaHaoaDo2Uuya3/pub?gid=354856485&single=true&output=csv
    ------------------------------------------------------------------ */
 const CONFIG = {
   /* The "Publish to web" CSV link of your Public tab (see README.txt, step 5).
      Leave empty to show the sample poems below. */
-  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS44qZxrw_ab1hm1asveMD24Wd1mbZch3z3p8aBVBD11EtBmCZ0b_PolY7XCQ9zpgIaHaoaDo2Uuya3/pub?gid=354856485&single=true&output=csv",
+  sheetCsvUrl: "",
 
   /* Your Google Form's link, ending in /viewform (README.txt, step 7). */
   formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfE2Q9Z5hmomPzjHa5MCfhGa8GeExlbuMtiPM_R9scjo2fakA/viewform",
