@@ -36,7 +36,7 @@ function draw(data) {
   lastSig = data.sig;
   const list = data.list;
   document.getElementById("note").textContent =
-    data.sample ? "Showing sample poems. Connect your sheet in config.js." : "";
+    data.sample ? "Showing sample poems." : "";
 
   canvas.querySelectorAll(".box").forEach(b => b.remove());
   svg.replaceChildren();
