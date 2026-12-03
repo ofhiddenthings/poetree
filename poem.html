@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poem</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <main>
@@ -61,17 +61,27 @@ function render(data) {
 
   add(topEl, "h1", p.title);
   add(topEl, "p", p.author ? "by " + p.author : "", "by");
-  add(topEl, "p", p.poem, "poem");
+  const poemEl = add(topEl, "div", undefined, "poem");
+  String(p.poem || "").split(/\r?\n/).forEach(line => {
+    const d = add(poemEl, "div", line || "\u00a0");
+    d.style.cssText = "white-space:pre-wrap;padding-left:1em;text-indent:-1em";
+  });
 
   const rules = [], seen = new Set();
   for (let a = p.parentPoem; a && !seen.has(a.id); a = a.parentPoem) {
     seen.add(a.id);
-    if (a.rule) rules.unshift(a.rule);
+    const first = String(a.rule || "").split(/\r?\n/).map(s => s.trim()).find(Boolean);
+    if (first) rules.unshift({ text: first, from: a });
   }
   if (rules.length) {
     add(topEl, "h2", "Active Rules");
     const ol = add(topEl, "ol", undefined, "rules");
-    rules.forEach(r => add(ol, "li", r));
+    rules.forEach(r => {
+      const li = add(ol, "li");
+      li.append(document.createTextNode(r.text + " ("),
+        link("poem.html?id=" + encodeURIComponent(r.from.id), r.from.title),
+        document.createTextNode(")"));
+    });
   }
 
   add(topEl, "h2", "New Rule");
@@ -87,9 +97,9 @@ function render(data) {
     });
   }
 
-  if (p.comments) {
-    add(topEl, "h2", "Comments");
-    add(topEl, "p", p.comments, "poem");
+  if (p.notes) {
+    add(topEl, "h2", "Notes");
+    add(topEl, "p", p.notes, "poem");
   }
 
   if (!formBuilt) { buildForm(p); formBuilt = true; }   // built once, so it never reloads
