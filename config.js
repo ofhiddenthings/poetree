@@ -17,10 +17,10 @@ const CONFIG = {
 /* Sample poems so you can see the site working. They disappear
    automatically once sheetCsvUrl is set and the sheet has rows. */
 const SAMPLE_POEMS = [
-  {id:"0", parent:"", title:"First Light", author:"The Editor",
-   poem:"The kettle ticks before it sings,\nthe window pales from grey to gold.\nSome mornings begin by asking\nonly to be held.",
+  {id:"0", parent:"", title:"Having a Coke with You", author:"Frank O'Hara",
+   poem:"is even more fun than going to San Sebastian, Irún, Hendaye, Biarritz, Bayonne\nor being sick to my stomach on the Travesera de Gracia in Barcelona\npartly because in your orange shirt you look like a better happier St. Sebastian\npartly because of my love for you, partly because of your love for yoghurt\npartly because of the fluorescent orange tulips around the birches\npartly because of the secrecy our smiles take on before people and statuary\nit is hard to believe when I’m with you that there can be anything as still\nas solemn as unpleasantly definitive as statuary when right in front of it\nin the warm New York 4 o’clock light we are drifting back and forth\nbetween each other like a tree breathing through its spectacles\n\nand the portrait show seems to have no faces in it at all, just paint\nyou suddenly wonder why in the world anyone ever did them\nI look\nat you and I would rather look at you than all the portraits in the world\nexcept possibly for the Polish Rider occasionally and anyway it’s in the Frick\nwhich thank heavens you haven’t gone to yet so we can go together for the first time\nand the fact that you move so beautifully more or less takes care of Futurism\njust as at home I never think of the Nude Descending a Staircase or\nat a rehearsal a single drawing of Leonardo or Michelangelo that used to wow me\nand what good does all the research of the Impressionists do them\nwhen they never got the right person to stand near the tree when the sun sank\nor for that matter Marino Marini when he didn’t pick the rider as carefully\nas the horse\n\nit seems they were all cheated of some marvelous experience\nwhich is not going to go wasted on me which is why I’m telling you about it",
    rule:"Write a poem of four lines that begins with a sound."},
-  {id:"0.0", parent:"0", title:"Tap, Tap", author:"A. Reader",
+  {id:"0.0", parent:"0", title:"Having \"Having a Coke with You\" with You", author:"A. Reader",
    poem:"Tap, tap, the rain on the tin\nlike a neighbor who wants to come in.\nI leave the latch undone\nand let the weather in.",
    rule:"Write a poem in which the weather is a visitor."},
   {id:"0.1", parent:"0", title:"Bell", author:"B. Writer",
