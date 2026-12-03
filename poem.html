@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poem</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <main>
@@ -32,7 +32,7 @@ function link(href, text) {
 }
 
 function buildForm(p) {
-  add(formEl, "h2", "Write a poem that follows this rule");
+  add(formEl, "h2", "Add a Poem Here on the Tree");
   if (CONFIG.formUrl && CONFIG.formParentField) {
     const sep = CONFIG.formUrl.includes("?") ? "&" : "?";
     const src = CONFIG.formUrl + sep + "embedded=true&" +
@@ -63,14 +63,18 @@ function render(data) {
   add(topEl, "p", p.author ? "by " + p.author : "", "by");
   add(topEl, "p", p.poem, "poem");
 
-  if (p.parentPoem) {
-    add(topEl, "h2", "The rule this poem followed");
-    add(topEl, "p", p.parentPoem.rule, "rule");
-    add(topEl, "p", "", "note").appendChild(
-      link("poem.html?id=" + encodeURIComponent(p.parentPoem.id), "From: " + p.parentPoem.title));
+  const rules = [], seen = new Set();
+  for (let a = p.parentPoem; a && !seen.has(a.id); a = a.parentPoem) {
+    seen.add(a.id);
+    if (a.rule) rules.unshift(a.rule);
+  }
+  if (rules.length) {
+    add(topEl, "h2", "Active Rules");
+    const ol = add(topEl, "ol", undefined, "rules");
+    rules.forEach(r => add(ol, "li", r));
   }
 
-  add(topEl, "h2", "Rule for the poems that follow");
+  add(topEl, "h2", "New Rule");
   add(topEl, "p", p.rule, "rule");
 
   if (p.kids.length) {
@@ -81,6 +85,11 @@ function render(data) {
       li.appendChild(link("poem.html?id=" + encodeURIComponent(k.id),
         k.title + (k.author ? " (" + k.author + ")" : "")));
     });
+  }
+
+  if (p.comments) {
+    add(topEl, "h2", "Comments");
+    add(topEl, "p", p.comments, "poem");
   }
 
   if (!formBuilt) { buildForm(p); formBuilt = true; }   // built once, so it never reloads
