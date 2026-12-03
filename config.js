@@ -26,8 +26,8 @@ const SAMPLE_POEMS = [
    rule:"Poem must be a limerick or series of limericks."},
   {id:"0.1", parent:"0", title:"Having \"Having a Coke with You\" with Someone Else", author:"Felicity",
    poem:"Lorem ipsum dolor sit amet",
-   rule:"Poem must not contain the letter E."},
+   rule:"Poem must consist of rhyming couplets."},
   {id:"0.0.0", parent:"0.0", title:"There once was a woman from Kansas", author:"Felicity",
    poem:"With whom I shared saccharine stanzas\nBut our love was a hoax\n'Cause when I got us Cokes\nShe asked what the point of the cans was",
-   rule:"Write a poem that ends on a question."}
+   rule:"Poem must not use the letter E."}
 ];
